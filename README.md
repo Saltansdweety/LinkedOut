@@ -27,5 +27,4 @@ levels.js — Tbilisi Level 1 and future cities
 screens.js — Title, HUD, and Investor Pitch Room
 assets/ — 3D models and audio files
 
-Run Locally
-Because ES modules and local assets are blocked when opening HTML files directly, run a quick local server in the project folder using the command python3 -m http.server 8000, then open http://localhost:8000 in your browser.
+
