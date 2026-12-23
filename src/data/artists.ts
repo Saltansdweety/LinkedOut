@@ -1,0 +1,70 @@
+import { Artist } from '../types';
+
+export const HERO_STUDIO_IMAGE =
+  '/src/assets/images/hero_studio_collab_1798013938398.jpg';
+
+export const ARTISTS: Artist[] = [
+  {
+    id: 'kai-brooks',
+    name: 'Kai Brooks',
+    initials: 'KB',
+    role: 'producer',
+    roleLabel: 'Producer',
+    location: 'Atlanta, GA',
+    bio: 'Analog synth basslines and crisp 808s. Looking for melodic rappers and R&B vocalists for a 5-track EP.',
+    extendedBio:
+      'Independent beatmaker and sound designer blending hardware polysynths with modern trap drums. Recorded out of Eastside Atlanta with full vocal chain access and remote stem turnaround within 48 hours.',
+    lookingFor: 'Melodic rappers, R&B vocalists, and topline writers for an upcoming 5-track EP.',
+    genres: ['Trap', 'R&B'],
+    bpm: 138,
+    previewTitle: 'Midnight 808 Sketch',
+    previewKey: 'F minor',
+    avatarUrl: '/src/assets/images/avatar_producer_1798013939224.jpg',
+    credits: ['Late Night Signals EP', 'Peachtree Tape Vol. 2', '3 independent sync placements'],
+    availability: 'Open for Q1–Q2 sessions',
+    sessionFormat: 'In-person (Atlanta) or remote stems',
+    searchText: 'kai brooks producer atlanta ga trap r&b analog synth 808',
+  },
+  {
+    id: 'maya-vance',
+    name: 'Maya Vance',
+    initials: 'MV',
+    role: 'singer',
+    roleLabel: 'Singer-Songwriter',
+    location: 'LA, CA',
+    bio: 'Neo-soul hooks, layered harmonies, and topline writing. Seeking beatmakers for late-night remote sessions.',
+    extendedBio:
+      'Vocalist and songwriter focused on warm Rhodes chords, intimate storytelling, and intricate stacked harmonies. Records dry lead and double takes on a broadcast dynamic chain ready for mixing.',
+    lookingFor: 'Beatmakers and keyboardists producing warm neo-soul, indie R&B, and lo-fi grooves.',
+    genres: ['Neo-Soul', 'Indie R&B'],
+    bpm: 94,
+    previewTitle: 'Velvet Hour Hook Demo',
+    previewKey: 'C minor',
+    avatarUrl: '/src/assets/images/avatar_singer_1798013939297.jpg',
+    credits: ['Silver Lake Sessions', 'Featured hook on "Glass Skyline"', 'Acoustic Live Set (2025)'],
+    availability: 'Available evenings & weekends',
+    sessionFormat: 'Remote vocal packs or LA studio',
+    searchText: 'maya vance singer songwriter los angeles la ca neo-soul indie r&b hooks harmonies',
+  },
+  {
+    id: 'devon-cole',
+    name: 'Devon Cole',
+    initials: 'DC',
+    role: 'rapper',
+    roleLabel: 'Rapper & Lyricist',
+    location: 'Chicago, IL',
+    bio: 'Story-driven verses and live-instrument hip-hop. Ready to lock in with producers and chorus vocalists.',
+    extendedBio:
+      'Lyricist rooted in Chicago jazz-rap and dusty boom-bap percussion. Writes sharp narrative verses and collaborates closely with drummers, horn players, and soulful chorus vocalists.',
+    lookingFor: 'Hip-hop producers, jazz-rap instrumentalists, and singers for album hooks.',
+    genres: ['Hip-Hop', 'Jazz Rap'],
+    bpm: 88,
+    previewTitle: 'Red Line Verse Loop',
+    previewKey: 'A minor',
+    avatarUrl: '/src/assets/images/avatar_rapper_1798013940087.jpg',
+    credits: ['South Loop Stories LP', 'Wicker Park Cypher Series', 'Featured verse on "Blue Hour"'],
+    availability: 'Booking studio dates now',
+    sessionFormat: 'In-person (Chicago) or remote verses',
+    searchText: 'devon cole rapper lyricist chicago il boom bap hip-hop jazz rap verses',
+  },
+];

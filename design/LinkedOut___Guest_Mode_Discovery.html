@@ -1,0 +1,334 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guest Mode Discovery — LinkedOut</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="0fc7032e53a0a64f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#D2BBFF',
+        'on-primary': '#3F008E',
+        'primary-container': '#7C3AED',
+        'on-primary-container': '#EDE0FF',
+        'secondary': '#C3A6FF',
+        'on-secondary': '#3B1E6F',
+        'secondary-container': '#523787',
+        'on-secondary-container': '#EADDFF',
+        'tertiary': '#FFB784',
+        'on-tertiary': '#4F2500',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'success': '#4ADE80',
+        'on-success': '#052E16',
+        'background': '#15121B',
+        'on-background': '#E8DFEE',
+        'surface': '#15121B',
+        'surface-dim': '#15121B',
+        'surface-bright': '#3C3742',
+        'surface-container-lowest': '#100D16',
+        'surface-container-low': '#1D1A24',
+        'surface-container': '#221E28',
+        'surface-container-high': '#2C2833',
+        'surface-container-highest': '#37333E',
+        'on-surface': '#E8DFEE',
+        'surface-variant': '#4A4455',
+        'on-surface-variant': '#CCC3D8',
+        'outline': '#958DA1',
+        'outline-variant': '#4A4455',
+        'inverse-surface': '#E8DFEE',
+        'inverse-on-surface': '#332F39',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Alata"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased">
+  <div class="min-h-screen flex flex-col bg-surface">
+
+    <!-- Top Navigation -->
+    <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant">
+      <div class="max-w-6xl mx-auto px-6 md:px-page-margin h-20 flex items-center justify-between gap-6">
+        <a href="../linkedout-home/LinkedOutHome.html" class="inline-flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded bg-primary-container text-on-primary-container">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">graphic_eq</span>
+          </span>
+          <span class="font-headline text-headline-md text-on-surface tracking-tight" data-design-text-token="headline-md">
+            Linked<span class="text-primary">OUT</span>
+          </span>
+        </a>
+
+        <div class="flex items-center gap-4">
+          <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface-container-high text-primary border border-primary">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">headphones</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Guest Mode Active</span>
+          </span>
+
+          <a href="../linkedout-login/LinkedOutLogin.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-primary-container text-on-primary-container hover:bg-secondary-container transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Log In</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 py-12">
+      <div class="max-w-6xl mx-auto px-6 md:px-page-margin flex flex-col gap-10">
+
+        <!-- Guest Mode Banner & Title -->
+        <section class="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-outline-variant pb-8">
+          <div class="flex flex-col gap-2">
+            <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">NO SIGN-IN REQUIRED</span>
+            <h1 class="font-display text-display-md-mobile md:text-display-md text-on-surface" data-design-text-token="display-md">
+              Discover Collaborators
+            </h1>
+            <p class="font-body text-body-lg text-on-surface-variant max-w-prose" data-design-text-token="body-lg">
+              You are browsing in Guest Mode. Filter by role, genre, or city to preview active musicians ready for their next project.
+            </p>
+          </div>
+
+          <a href="../linkedout-home/LinkedOutHome.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-surface-container-high text-on-surface border border-outline-variant hover:bg-surface-container-highest transition-colors duration-state-change self-start md:self-auto">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Back to Overview</span>
+          </a>
+        </section>
+
+        <!-- Search & Filter Bar -->
+        <section class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter by role">
+            <button data-filter="all" data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" class="filter-chip inline-flex items-center gap-2 px-4 py-2 rounded-full bg-secondary-container text-on-secondary-container border border-primary transition-colors duration-state-change">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">All Creatives</span>
+            </button>
+            <button data-filter="producer" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="filter-chip inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface-container-high text-on-surface border border-outline-variant hover:border-primary transition-colors duration-state-change">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Producers</span>
+            </button>
+            <button data-filter="singer" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="filter-chip inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface-container-high text-on-surface border border-outline-variant hover:border-primary transition-colors duration-state-change">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Singers &amp; Songwriters</span>
+            </button>
+            <button data-filter="rapper" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="filter-chip inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface-container-high text-on-surface border border-outline-variant hover:border-primary transition-colors duration-state-change">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Rappers</span>
+            </button>
+          </div>
+
+          <label class="relative flex items-center w-full md:w-72">
+            <span class="material-symbols-outlined absolute left-3 text-outline text-title-md" aria-hidden="true">search</span>
+            <input id="talent-search" type="search" placeholder="Search genre or city..." class="w-full rounded bg-surface-container-low border border-outline-variant text-on-surface placeholder-outline pl-10 pr-4 py-2.5 font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+          </label>
+        </section>
+
+        <!-- Musician Discovery Grid -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch" id="talent-grid">
+
+          <!-- Card 1: Producer -->
+          <article data-role="producer" data-search="kai brooks producer atlanta trap r&amp;b" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="talent-card h-full rounded-md bg-surface-container border border-outline-variant p-6 flex flex-col justify-between gap-5">
+            <div class="flex flex-col gap-4">
+              <div class="flex items-center gap-4">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrC7uyCbJR2Gdy2rl-qR_7orp-gtK9yKJj7C0_1RsYwNIWLATbU5r8RUJaBwJRiZeh6kbgR9Ws27MTnxGly1irVhW5moYogm6Ethj7Kgkp_8_ii0kRhUm-pN4AzodiarIO2wj2tz2jxvD-B5LUXiagxKHB1uYDs3fU1gSIFO-n2A1iWtjzjzxhiZL85ARcGdnUCazY36IhQ8UaD_qU8qJUIunj2OnY29441fkwk_IYDoot7t0vCesp4OXA" alt="Portrait of Kai Brooks in a dark studio" class="w-16 h-16 rounded-full object-cover border border-outline-variant" data-stitch-original-src="d0c6db6fce9e5483===../../images/avatar_producer.jpg">
+                <div class="flex flex-col gap-1">
+                  <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Kai Brooks</h2>
+                  <p class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Producer • Atlanta, GA</p>
+                </div>
+              </div>
+
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                Analog synth basslines and crisp 808s. Looking for melodic rappers and R&amp;B vocalists for a 5-track EP.
+              </p>
+
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1 rounded-full bg-surface-container-high text-on-surface font-label text-label-sm" data-design-text-token="label-sm">Trap</span>
+                <span class="px-3 py-1 rounded-full bg-surface-container-high text-on-surface font-label text-label-sm" data-design-text-token="label-sm">R&amp;B</span>
+                <span class="px-3 py-1 rounded-full bg-surface-container-high text-primary font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">138 BPM</span>
+              </div>
+            </div>
+
+            <footer class="pt-4 border-t border-outline-variant flex items-center justify-between gap-3">
+              <a href="../linkedout-login/LinkedOutLogin.html" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-primary-container text-on-primary-container hover:bg-secondary-container transition-colors duration-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Sign In to Collab</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Card 2: Singer & Songwriter -->
+          <article data-role="singer" data-search="maya vance singer songwriter los angeles neo-soul indie" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="talent-card h-full rounded-md bg-surface-container border border-outline-variant p-6 flex flex-col justify-between gap-5">
+            <div class="flex flex-col gap-4">
+              <div class="flex items-center gap-4">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrB4bSnDZPvfryi8cbByMKLD1n0sOGxZoShL8BXS7d8c6W20h3MfS7sy2SQmexi6BlS5gpOHFfvWziavw7d03vg-P2r9iW_C99JeNEHMSdKVIJN6j-LGJUQgq2Q92p8JBULkzU9XTWvW0neTsuShaPOvMiEHNp5egltIe_nANqkG9k7Q10IVU0yj4tNQHedSjcphJxC2WwOTmfhwG95tE7ru5vLrMcJc3_KNVWWlREu85n5gJ-NDcrA-" alt="Portrait of Maya Vance near a studio microphone" class="w-16 h-16 rounded-full object-cover border border-outline-variant" data-stitch-original-src="3ea9a15fae3da19d===../../images/avatar_singer.jpg">
+                <div class="flex flex-col gap-1">
+                  <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Maya Vance</h2>
+                  <p class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Singer-Songwriter • LA, CA</p>
+                </div>
+              </div>
+
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                Neo-soul hooks, layered harmonies, and topline writing. Seeking beatmakers for late-night remote sessions.
+              </p>
+
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1 rounded-full bg-surface-container-high text-on-surface font-label text-label-sm" data-design-text-token="label-sm">Neo-Soul</span>
+                <span class="px-3 py-1 rounded-full bg-surface-container-high text-on-surface font-label text-label-sm" data-design-text-token="label-sm">Indie R&amp;B</span>
+                <span class="px-3 py-1 rounded-full bg-surface-container-high text-primary font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">94 BPM</span>
+              </div>
+            </div>
+
+            <footer class="pt-4 border-t border-outline-variant flex items-center justify-between gap-3">
+              <a href="../linkedout-login/LinkedOutLogin.html" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-primary-container text-on-primary-container hover:bg-secondary-container transition-colors duration-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Sign In to Collab</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Card 3: Rapper -->
+          <article data-role="rapper" data-search="devon cole rapper lyricist chicago boom bap hip-hop" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="talent-card h-full rounded-md bg-surface-container border border-outline-variant p-6 flex flex-col justify-between gap-5">
+            <div class="flex flex-col gap-4">
+              <div class="flex items-center gap-4">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDtZLmZdT6bHmIBtqnrSX6RFbplCw17zjDRX_nDoBZnMlZ3IDpn0-6ueNUbXHtC3B_-BEZ8gIPo82tXvlhH4PDPjEUcE9X8wRU5WQVQrom5z9e9tcBzgq4a_ia9fkpw-dspWbT7SQ5loBXTHkELVRtTYm6axjNpUKznUyQ-i0IVAvFriOCBpD1buN4edbBh6IUmu3UiWb7JA-dZmklnjpww11NIq8dB52_FndLEnASmGblYcxNi-THv" alt="Portrait of Devon Cole in a dark grey studio lounge" class="w-16 h-16 rounded-full object-cover border border-outline-variant" data-stitch-original-src="139b78dd458f9472===../../images/avatar_rapper.jpg">
+                <div class="flex flex-col gap-1">
+                  <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Devon Cole</h2>
+                  <p class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Rapper &amp; Lyricist • Chicago, IL</p>
+                </div>
+              </div>
+
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                Story-driven verses and live-instrument hip-hop. Ready to lock in with producers and chorus vocalists.
+              </p>
+
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1 rounded-full bg-surface-container-high text-on-surface font-label text-label-sm" data-design-text-token="label-sm">Hip-Hop</span>
+                <span class="px-3 py-1 rounded-full bg-surface-container-high text-on-surface font-label text-label-sm" data-design-text-token="label-sm">Jazz Rap</span>
+                <span class="px-3 py-1 rounded-full bg-surface-container-high text-primary font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">88 BPM</span>
+              </div>
+            </div>
+
+            <footer class="pt-4 border-t border-outline-variant flex items-center justify-between gap-3">
+              <a href="../linkedout-login/LinkedOutLogin.html" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-primary-container text-on-primary-container hover:bg-secondary-container transition-colors duration-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Sign In to Collab</span>
+              </a>
+            </footer>
+          </article>
+
+        </section>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      const chips = document.querySelectorAll('.filter-chip');
+      const cards = document.querySelectorAll('.talent-card');
+      const searchInput = document.getElementById('talent-search');
+      let activeFilter = 'all';
+
+      function applyFilters() {
+        const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+        cards.forEach(function (card) {
+          const role = card.getAttribute('data-role') || '';
+          const searchable = card.getAttribute('data-search') || '';
+          const matchesRole = activeFilter === 'all' || role === activeFilter;
+          const matchesQuery = !query || searchable.indexOf(query) !== -1;
+          card.hidden = !(matchesRole && matchesQuery);
+        });
+      }
+
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          activeFilter = chip.getAttribute('data-filter') || 'all';
+          chips.forEach(function (c) {
+            const isSelected = c === chip;
+            c.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+            c.classList.toggle('bg-secondary-container', isSelected);
+            c.classList.toggle('text-on-secondary-container', isSelected);
+            c.classList.toggle('border-primary', isSelected);
+            c.classList.toggle('bg-surface-container-high', !isSelected);
+            c.classList.toggle('text-on-surface', !isSelected);
+            c.classList.toggle('border-outline-variant', !isSelected);
+          });
+          applyFilters();
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', applyFilters);
+      }
+    })();
+  </script>
+
+
+</body></html>

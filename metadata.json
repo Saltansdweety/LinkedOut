@@ -1,0 +1,6 @@
+{
+  "name": "LinkedOut",
+  "description": "Don't just make connections. Make music. A digital networking and collaboration platform for independent musicians, producers, rappers, and songwriters.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

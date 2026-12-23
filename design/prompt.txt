@@ -1,0 +1,1 @@
+make the website real iwth functional buttons, keep the start game button as is and ill fill in the info later. You can hotlink images from the html
